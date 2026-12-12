@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSP для безопасности в Electron -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self'; img-src 'self' data:;">
+    <title>Video Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="card">
+        <h1>
+            <i class="fas fa-cloud-download-alt"></i>
+            Video Downloader
+        </h1>
+        <div class="subhead">
+            Скачивайте видео или аудио с любой платформы — быстро и без лишних движений.
+        </div>
+
+        <!-- Поле для ссылки -->
+        <div class="input-group">
+            <label><i class="fas fa-link"></i> Ссылка на видео</label>
+            <div class="url-wrapper">
+                <i class="fas fa-globe"></i>
+                <input id="url-input" type="url" placeholder="Вставьте ссылку на видео...">
+                <button id="paste-btn" class="paste-btn" type="button">
+                    <i class="fas fa-paste"></i> Вставить
+                </button>
+            </div>
+        </div>
+
+        <!-- Тип контента и качество -->
+        <div class="row-options">
+            <div class="option-col">
+                <label><i class="fas fa-film"></i> Что скачать</label>
+                <div class="segmented" id="type-segmented">
+                    <button class="active" type="button" data-type="video">
+                        <i class="fas fa-video"></i> Видео
+                    </button>
+                    <button type="button" data-type="audio">
+                        <i class="fas fa-music"></i> Аудио
+                    </button>
+                </div>
+            </div>
+            <div class="option-col">
+                <label><i class="fas fa-sliders-h"></i> Качество</label>
+                <div class="quality-select-wrapper">
+                    <i class="fas fa-gem"></i>
+                    <select id="quality-select" class="quality-select">
+                        <option value="2160p">4K · Ultra HD (2160p)</option>
+                        <option value="1080p" selected>1080p · Full HD</option>
+                        <option value="720p">720p · HD</option>
+                        <option value="480p">480p · SD</option>
+                        <option value="audio">Аудио · 320kbps</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Папка сохранения -->
+        <div class="folder-section">
+            <div class="folder-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <div class="folder-path">
+                <i class="fas fa-chevron-right" style="font-size: 0.7rem; color: #a0b8d0;"></i>
+                <span id="folder-path-text">Не выбрана (по умолчанию)</span>
+            </div>
+            <button id="browse-btn" class="browse-btn" type="button">
+                <i class="fas fa-folder-plus"></i> Обзор
+            </button>
+        </div>
+
+        <!-- Прогресс -->
+        <div class="progress-block">
+            <div class="progress-header">
+                <div class="status" id="status-text">
+                    <i class="fas fa-hourglass-start"></i> Ожидание
+                </div>
+                <div class="percent" id="percent-text">0%</div>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+            </div>
+            <div class="progress-meta">
+                <span id="meta-size"><i class="fas fa-download"></i> — / —</span>
+                <span id="meta-eta"><i class="fas fa-clock"></i> —</span>
+                <span id="meta-speed"><i class="fas fa-tachometer-alt"></i> —</span>
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="action-buttons">
+            <button id="download-btn" class="btn-primary" type="button">
+                <i class="fas fa-download"></i> Скачать
+            </button>
+            <button id="cancel-btn" class="btn-secondary" type="button">
+                <i class="fas fa-times"></i> Отмена
+            </button>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
