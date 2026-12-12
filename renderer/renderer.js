@@ -6,5 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     resetProgressUI();
     populateQuality({ heights: [], sizes: {}, type: 'video', isDownloading: false });
     document.getElementById('cancel-btn').disabled = true;
-    new App();
+    const app = new App();
+    app.init();
 });

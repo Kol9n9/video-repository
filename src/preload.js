@@ -3,6 +3,7 @@ const { IPC } = require('./main/constants');
 
 contextBridge.exposeInMainWorld('electronAPI', {
     selectFolder: () => ipcRenderer.invoke(IPC.SELECT_FOLDER),
+    getDefaultPath: () => ipcRenderer.invoke(IPC.GET_DEFAULT_PATH),
     fetchFormats: (url) => ipcRenderer.invoke(IPC.FETCH_FORMATS, url),
     startDownload: (data) => ipcRenderer.invoke(IPC.START_DOWNLOAD, data),
     cancelDownload: (id) => ipcRenderer.invoke(IPC.CANCEL_DOWNLOAD, id),
